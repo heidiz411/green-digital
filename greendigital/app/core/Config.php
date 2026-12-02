@@ -1,6 +1,6 @@
 <?php
 return [
-    'host' => '127.0.0.1',
+    'host' => 'mysql_container',
     'database' => 'greendigital',
     'user' => 'root',
     'password' => ''
