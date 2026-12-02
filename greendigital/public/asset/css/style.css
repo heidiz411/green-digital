@@ -1,1 +1,101 @@
-body{font-family:Tahoma,sans-serif;background:#f5f7f2;color:#234130}.navbar{background:#173e2b}.brand{font-weight:800}.hero{padding:28px;background:#e2eedb;border-radius:18px;margin:24px 0}.card{border:1px solid #dce6d6;border-radius:16px}.btn-success,.btn-primary{background:#176b46;border-color:#176b46}.form-label{margin-top:14px}.auth-card{max-width:540px;margin:24px auto}.table-responsive{padding:6px}.chart-box{height:270px}.metric{font-size:1.7rem;font-weight:bold}#notice,#modalNotice{white-space:pre-wrap}.content-body{white-space:pre-wrap}.table{color:#234130}footer{padding:28px;color:#687a6a}pre{background:#f0f4ed;padding:16px;white-space:pre-wrap}main{min-height:75vh}input,select,textarea{max-width:100%}@media(max-width:600px){.hero{padding:20px}.hero h1{font-size:1.7rem}.card.p-4{padding:18px!important}}
+body {
+    font-family: Tahoma, sans-serif;
+    background: #f5f7f2;
+    color: #234130;
+}
+
+.navbar {
+    background: #173e2b;
+}
+
+.brand {
+    font-weight: 800;
+}
+
+.hero {
+    padding: 28px;
+    background: #e2eedb;
+    border-radius: 18px;
+    margin: 24px 0;
+}
+
+.card {
+    border: 1px solid #dce6d6;
+    border-radius: 16px;
+}
+
+.btn-success,
+.btn-primary {
+    background: #176b46;
+    border-color: #176b46;
+}
+
+.form-label {
+    margin-top: 14px;
+}
+
+.auth-card {
+    max-width: 540px;
+    margin: 24px auto;
+}
+
+.table-responsive {
+    padding: 6px;
+}
+
+.chart-box {
+    height: 270px;
+}
+
+.metric {
+    font-size: 1.7rem;
+    font-weight: bold;
+}
+
+#notice,
+#modalNotice {
+    white-space: pre-wrap;
+}
+
+.content-body {
+    white-space: pre-wrap;
+}
+
+.table {
+    color: #234130;
+}
+
+footer {
+    padding: 28px;
+    color: #687a6a;
+}
+
+pre {
+    background: #f0f4ed;
+    padding: 16px;
+    white-space: pre-wrap;
+}
+
+main {
+    min-height: 75vh;
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 20px;
+    }
+
+    .hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .card.p-4 {
+        padding: 18px !important;
+    }
+}

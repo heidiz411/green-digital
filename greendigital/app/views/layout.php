@@ -5,7 +5,7 @@ $pages = [
     'register'      => 'สมัครสมาชิก',
     'forgot'        => 'กู้คืนบัญชี',
     'home'          => 'หน้าหลัก',
-    'practice'      => 'ด่านฝึกทีละส่วน',
+    'practice'      => 'คู่มือระบบ',
     'profile'       => 'โปรไฟล์',
     'users'         => 'จัดการสมาชิก',
     'types'         => 'ประเภทขยะ',
@@ -43,9 +43,9 @@ require __DIR__ . '/../components/navbar.php';
 ?>
 <main class="container">
     <div class="hero">
-        <div class="small mb-2">เขียนหนึ่งส่วน • ทดสอบหนึ่งส่วน • ต่อเมื่อผ่าน</div>
+        <div class="small mb-2">Green Digital</div>
         <h1 class="fw-bold"><?= esc($pageTitle) ?></h1>
-        <p class="mb-0">Green Digital · ชุดซ้อม PHP + PDO + jQuery</p>
+        <p class="mb-0">ระบบบันทึกและติดตามข้อมูลขยะรีไซเคิล</p>
     </div>
 
     <div id="notice" class="alert d-none" role="status" tabindex="-1"></div>
@@ -59,6 +59,6 @@ require __DIR__ . '/../components/navbar.php';
     ?>
 </main>
 
-<footer class="container">หน่วยน้ำหนัก: กิโลกรัม · ข้อมูลฝึกซ้อม</footer>
+<footer class="container">หน่วยน้ำหนัก: กิโลกรัม · Green Digital</footer>
 
 <?php require __DIR__ . '/../components/scripts.php'; ?>
