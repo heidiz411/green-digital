@@ -1,12 +1,5 @@
-# ไลบรารีที่รวมในชุด
+# ไลบรารีออฟไลน์
 
-ไฟล์ต้นฉบับของผู้ผลิตเก็บใน public/assets/vendor และคงข้อความลิขสิทธิ์ในไฟล์ไว้ ไม่ต้องติดตั้ง npm หรือ Composer เพื่อรันระบบ
+คงไฟล์ vendor จากชุดนักเรียนโดยไม่แก้ไข: jQuery 3.7.1, Bootstrap 5.3.3, DataTables 1.13.8 และ Chart.js 4.4.8 ข้อความลิขสิทธิ์อยู่ในไฟล์ต้นฉบับ ใช้ภายใต้ MIT License
 
-| ไลบรารี | รุ่น | แหล่งดาวน์โหลด | License |
-|---|---|---|---|
-| jQuery | 3.7.1 | https://code.jquery.com/jquery-3.7.1.min.js | MIT |
-| Bootstrap | 5.3.3 | https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/ | MIT |
-| DataTables | 1.13.8 | https://cdn.datatables.net/1.13.8/ | MIT |
-| Chart.js | 4.4.8 | https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.js | MIT |
-
-Source maps ไม่จำเป็นต่อการใช้งาน ไฟล์ vendor เป็นไลบรารีที่สนามอนุญาตตามเอกสารที่แนบ ทั้งนี้ใช้ชุด/รุ่นที่เจ้าภาพจัดให้จริงในวันแข่งขัน
+ไลบรารีอยู่ใน public/asset/vendor พร้อมใช้งาน ไม่ต้อง npm/Composer หรืออินเทอร์เน็ตเพื่อเปิดระบบใน XAMPP
