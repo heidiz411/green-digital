@@ -8,7 +8,7 @@
         <div class="collapse navbar-collapse" id="nav">
             <div class="navbar-nav me-auto">
                 <a class="nav-link" href="?page=home">หน้าหลัก</a>
-                <?php if ($user): ?>
+                <?php if (isset($user) && $user): ?>
                     <a class="nav-link" href="?page=dashboard">ภาพรวม</a>
                     <a class="nav-link" href="?page=records">บันทึกขยะ</a>
                     <a class="nav-link" href="?page=contents">ความรู้รักษ์โลก</a>
@@ -24,7 +24,7 @@
                     <a class="btn btn-outline-light ms-lg-2 my-2 my-lg-0" href="?page=login">เข้าสู่ระบบ</a>
                 <?php endif; ?>
             </div>
-            <?php if ($user): ?>
+            <?php if (isset($user) && $user): ?>
                 <a class="nav-link" href="?page=profile"><?= esc($user['full_name']) ?></a>
                 <button id="logout" class="btn btn-outline-light">ออกจากระบบ</button>
             <?php endif; ?>
