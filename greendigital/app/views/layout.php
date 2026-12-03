@@ -17,15 +17,18 @@ $pages = [
 ];
 
 $page = $_GET['page'] ?? 'home';
+$user = $user ?? [];
 
 if (!isset($pages[$page])) {
     http_response_code(404);
     exit('ไม่พบหน้า');
 }
 
-if (!$user && !in_array($page, ['home', 'login', 'register', 'forgot', 'practice'], true)) {
-    header('Location: ?page=login');
-    exit;
+if (!$user) {
+    if (!in_array($page, ['home', 'login', 'register', 'forgot', 'practice'], true)) {
+        header('Location: ?page=login');
+        exit;
+    }
 }
 
 if (
