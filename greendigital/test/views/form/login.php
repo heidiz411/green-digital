@@ -1,6 +1,6 @@
 <?php require_once __DIR__ . '/../../core/bootstrap.php'; ?>
 <form class="form-ajax mx-auto" style="max-width:420px" action="controller/user/login_user.php" method="post">
-    <div class="text-center mb-3 fs-1">♻️</div>
+    <div class="text-center mb-3 fs-2">♻️ เข้าสู่ระบบ</div>
     <div class="error-message"></div>
     <div class="form-floating mb-3">
         <input type="email" class="form-control" required id="login_email" name="email" placeholder="อีเมล" autocomplete="username">
