@@ -1,58 +1,20 @@
 <?php
-define('APP', true);                      // ให้ไฟล์ใน views รู้ว่าถูกเรียกผ่าน index
-require_once __DIR__ . '/core/bootstrap.php';
-$user = currentUser();
-$page = (string) ($_GET['page'] ?? 'home');
-
-$pages = [                                // 'ชื่อหน้า' => [ชื่อเรื่อง, สิทธิ์]
-    'home'      => ['หน้าหลัก', 'guest'],
-    'register'  => ['สมัครสมาชิก', 'guest'],
-    'dashboard' => ['แดชบอร์ด', 'member'],
-    // ... เพิ่มทีละ Session
-];
-
-if (!isset($pages[$page])) {
-    $page = 'home';
-}
-[$title, $level] = $pages[$page];
-
-if ($level !== 'guest' && !$user) { 
-    header('Location: index.php?page=home&login=1'); exit; 
-}
-// staff / admin ตรวจเพิ่มด้วย staff($user) / admin($user) → หน้า forbidden
+require 'inc/init.php';
+$total = Store::one("SELECT COALESCE(SUM(weight),0) kg, COUNT(*) n FROM records WHERE status='approved'");
+$types = Store::all('SELECT * FROM types ORDER BY name');
+require 'inc/header.php';
 ?>
-<!doctype html>
-<html lang="th" data-bs-theme="light">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="<?= esc(csrf_token()) ?>">
-    <title><?= esc($title) ?> | Green Digital ระบบบันทึกขยะรีไซเคิล</title>
-    <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
-    <link href="assets/css/style.css" rel="stylesheet">
-</head>
-<body>
+<div class="p-5 mb-4 bg-success-subtle rounded-3">
+    <h1>ระบบบันทึกขยะรีไซเคิล</h1>
+    <p class="lead">รับซื้อขยะรีไซเคิลแล้วทั้งหมด <b><?= number_format($total['kg'], 3) ?></b> กิโลกรัม
+        จาก <?= $total['n'] ?> รายการ</p>
+</div>
 
-<?php include 'views/inc/header.php'; ?>
-
-<main class="flex-grow-1">
-    <?php
-    if ($page === 'forbidden') {
-        echo '<div class="container mt-5"><div class="alert alert-danger">ไม่มีสิทธิ์เข้าถึงหน้านี้</div></div>';
-    } else {
-        include 'views/' . $page . '.php';
-    }
-    ?>
-</main>
-
-<?php include 'views/inc/footer.php'; ?>
-
-<script src="assets/vendor/jquery-3.7.1.min.js"></script>
-<script src="assets/vendor/bootstrap.bundle.min.js"></script>
-<script src="assets/js/app.js"></script>
-<?php include 'views/inc/modal.php'; ?>
-<?php if (!$user && isset($_GET['login'])): ?>
-    <script>$(function () { $('#btn-login').trigger('click'); });</script>
-<?php endif; ?>
-</body>
-</html>
+<h4>ราคารับซื้อ</h4>
+<table class="table table-bordered">
+    <tr><th>ประเภทขยะ</th><th class="text-end">บาท/กก.</th></tr>
+    <?php foreach ($types as $t): ?>
+        <tr><td><?= e($t['name']) ?></td><td class="text-end"><?= number_format($t['price'], 2) ?></td></tr>
+    <?php endforeach; ?>
+</table>
+<?php require 'inc/footer.php'; ?>
