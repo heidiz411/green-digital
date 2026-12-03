@@ -1,5 +1,5 @@
 <?php defined('APP') or exit;
-$u = $user;
+$u = $user ?? [];
 $isStaff = staff($u);
 $filters = ['status' => $isStaff ? 'pending' : ''];
 $rows = Record::list($u, $filters);

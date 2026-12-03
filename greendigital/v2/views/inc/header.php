@@ -37,10 +37,10 @@ $manage = ['manage-organization', 'manage-type', 'manage-content', 'manage-user'
                     <?php endif; ?>
                 </ul>
                 <div class="d-flex gap-2">
-                    <?php if ($user): ?>
+                    <?php if (isset($user) && $user): ?>
                         <a href="?page=profile" class="btn btn-outline-light">
-                            <?= esc($user['full_name']) ?>
-                            <span class="badge text-bg-light ms-1"><?= roleLabel($user['role']) ?></span>
+                            <?= esc($user['full_name'] ?? '') ?>
+                            <span class="badge text-bg-light ms-1"><?= roleLabel($user['role'] ?? '') ?></span>
                         </a>
                         <a href="?page=logout" class="btn btn-light">ออกจากระบบ</a>
                     <?php else: ?>

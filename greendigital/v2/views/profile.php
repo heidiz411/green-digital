@@ -9,21 +9,21 @@
                     <div class="error-message"></div>
                     <div class="mb-3">
                         <label class="form-label">อีเมล</label>
-                        <input type="email" class="form-control" value="<?= esc($user['email']) ?>" disabled>
+                        <input type="email" class="form-control" value="<?= esc($user['email'] ?? '') ?>" disabled>
                     </div>
                     <div class="mb-3">
                         <label for="p_name" class="form-label">ชื่อ-นามสกุล</label>
-                        <input type="text" class="form-control" id="p_name" name="full_name" required maxlength="120" value="<?= esc($user['full_name']) ?>">
+                        <input type="text" class="form-control" id="p_name" name="full_name" required maxlength="120" value="<?= esc($user['full_name'] ?? '') ?>">
                     </div>
                     <div class="mb-3">
                         <label for="p_phone" class="form-label">เบอร์โทรศัพท์</label>
-                        <input type="text" class="form-control" id="p_phone" name="phone" maxlength="30" value="<?= esc($user['phone']) ?>">
+                        <input type="text" class="form-control" id="p_phone" name="phone" maxlength="30" value="<?= esc($user['phone'] ?? '') ?>">
                     </div>
                     <div class="mb-3">
                         <label for="p_addr" class="form-label">ที่อยู่</label>
-                        <textarea class="form-control" id="p_addr" name="address" rows="3"><?= esc($user['address']) ?></textarea>
+                        <textarea class="form-control" id="p_addr" name="address" rows="3"><?= esc($user['address'] ?? '') ?></textarea>
                     </div>
-                    <p class="small text-body-secondary">บทบาท: <?= roleLabel($user['role']) ?> · สมัครเมื่อ <?= esc(date('d/m/Y', strtotime($user['created_at']))) ?></p>
+                    <p class="small text-body-secondary">บทบาท: <?= roleLabel($user['role'] ?? '') ?> · สมัครเมื่อ <?= esc(date('d/m/Y', strtotime($user['created_at'] ?? ''))) ?></p>
                     <button type="submit" class="btn btn-success">บันทึกข้อมูล</button>
                 </form>
             </div></div>
