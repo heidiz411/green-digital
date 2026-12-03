@@ -40,11 +40,13 @@ if ($level !== 'guest') {
         $page = 'forbidden';
     }
 }
+
 if ($page === 'register' && $user) {
     header('Location: index.php?page=dashboard');
     exit;
 }
 ?>
+
 <!doctype html>
 <html lang="th" data-bs-theme="light">
 <head>
@@ -52,7 +54,7 @@ if ($page === 'register' && $user) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="<?= esc(csrf_token()) ?>">
     <title><?= esc($title) ?> | Green Digital ระบบบันทึกขยะรีไซเคิล</title>
-    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
 </head>
 <body>
@@ -71,8 +73,8 @@ if ($page === 'register' && $user) {
 
 <?php include 'views/inc/footer.php'; ?>
 
-<script src="assets/js/jquery-3.7.1.min.js"></script>
-<script src="assets/js/bootstrap.bundle.min.js"></script>
+<script src="assets/vendor/jquery-3.7.1.min.js"></script>
+<script src="assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="assets/js/app.js"></script>
 <?php include 'views/inc/modal.php'; ?>
 <?php if (!$user && isset($_GET['login'])): ?>

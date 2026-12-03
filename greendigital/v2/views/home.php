@@ -1,4 +1,5 @@
-<?php defined('APP') or exit;
+<?php 
+defined('APP') or exit;
 $total = Record::total();
 $members = User::count("active=1 AND role='member'");
 $byType = Record::summaryByType();

@@ -1,0 +1,25 @@
+body {
+    padding-top: 4.5rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", "Sarabun", sans-serif;
+    background: #f6f9f6;
+}
+.hero {
+    background: linear-gradient(135deg, #198754 0%, #20c997 100%);
+    color: #fff;
+}
+.thumb { 
+    width: 56px; 
+    height: 56px; 
+    object-fit: cover; 
+    border-radius: .375rem; 
+}
+.content-img { 
+    height: 180px; 
+    object-fit: cover; 
+}
+.stat-card .display-6 { font-weight: 600; }
+.table td, .table th { vertical-align: middle; }
+.text-pre { white-space: pre-line; }
