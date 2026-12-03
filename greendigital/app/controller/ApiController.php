@@ -28,6 +28,16 @@ class ApiController
             return;
         }
 
+        if ($action === 'image' && ($_GET['kind'] ?? '') === 'contents' && !currentUser()) {
+            $now = date('Y-m-d H:i:s');
+            $row = Store::one(
+                'SELECT * FROM contents WHERE id=? AND active=1 AND (publish_at IS NULL OR publish_at<=?) AND (expire_at IS NULL OR expire_at>?)',
+                [(int) ($_GET['id'] ?? 0), $now, $now]
+            );
+            $this->outputImage($row);
+            return;
+        }
+
         $u = loginRequired();
 
         switch ($action) {
@@ -98,18 +108,8 @@ class ApiController
                 if (!in_array($kind, ['records', 'contents'], true)) {
                     fail('ไม่พบ', 404);
                 }
-                $row = $this->detail($u);
-                $name = $row['image'] ?? '';
-                if (!preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/', $name)) {
-                    fail('ไม่พบภาพ', 404);
-                }
-                $path = dirname(__DIR__, 2) . '/storage/' . $name;
-                if (!is_file($path)) {
-                    fail('ไม่พบภาพ', 404);
-                }
-                header('Content-Type: ' . (new finfo(FILEINFO_MIME_TYPE))->file($path));
-                readfile($path);
-                exit;
+                $this->outputImage($this->detail($u));
+                break;
 
             default:
                 fail('ไม่พบเส้นทาง', 404);
@@ -159,6 +159,21 @@ class ApiController
     public function detail(array $u): array
     {
         return require __DIR__ . '/crud/detail.php';
+    }
+
+    private function outputImage(?array $row): void
+    {
+        $name = $row['image'] ?? '';
+        if (!preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/', $name)) {
+            fail('ไม่พบภาพ', 404);
+        }
+        $path = dirname(__DIR__, 2) . '/storage/' . $name;
+        if (!is_file($path)) {
+            fail('ไม่พบภาพ', 404);
+        }
+        header('Content-Type: ' . (new finfo(FILEINFO_MIME_TYPE))->file($path));
+        readfile($path);
+        exit;
     }
 
     public function upload(?string $old): ?string

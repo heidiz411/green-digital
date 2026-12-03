@@ -16,14 +16,14 @@ $pages = [
     'dashboard'     => 'ภาพรวม',
 ];
 
-$page = $_GET['page'] ?? ($user ? 'home' : 'login');
+$page = $_GET['page'] ?? 'home';
 
 if (!isset($pages[$page])) {
     http_response_code(404);
     exit('ไม่พบหน้า');
 }
 
-if (!$user && !in_array($page, ['login', 'register', 'forgot', 'practice'], true)) {
+if (!$user && !in_array($page, ['home', 'login', 'register', 'forgot', 'practice'], true)) {
     header('Location: ?page=login');
     exit;
 }
@@ -59,6 +59,6 @@ require __DIR__ . '/../components/navbar.php';
     ?>
 </main>
 
-<footer class="container">หน่วยน้ำหนัก: กิโลกรัม · Green Digital</footer>
+<footer class="container">Copyright 2026 Green Digital PTICEC.</footer>
 
 <?php require __DIR__ . '/../components/scripts.php'; ?>
